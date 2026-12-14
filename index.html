@@ -445,6 +445,7 @@ function draw(){const qq=fold(q.trim());
   return `<div class="vc">${th}<div class="vb"><span class="vt">${v[3]}</span><a href="${v[8]}" target="_blank" rel="noopener">${esc(v[4])}</a><div class="vm"><span>${v[0]}</span>${v[2]?`<span>${v[2]}</span>`:""}${v[5]!==v[2]?`<span>${esc(v[5])}</span>`:""}</div></div></div>`}).join("")||'<p class="note">Nieko nerasta.</p>';
  $("vmore").hidden=L.length<=shown;}
 $("vgrid").addEventListener("click",e=>{const b=e.target.closest("button.vth");if(!b||b.querySelector("iframe"))return;
+ if(!/github\.io$/.test(location.hostname)){const a=document.createElement("a");a.href="https://www.youtube.com/watch?v="+b.dataset.id;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();return;}
  b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="YouTube"></iframe>`;});
 $("vtab").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.v;type="";shown=24;$("vtab").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));opts();draw()});
 $("vseason").onchange=e=>{season=e.target.value;shown=24;draw()};
